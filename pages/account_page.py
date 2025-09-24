@@ -8,12 +8,13 @@ class AccountPage(BasePage):
 
     def __init__(self, driver, default_timeout: int = 10):
         super().__init__(driver, default_timeout=default_timeout)
+        with allure.step("Инициализация страницы"):
+            pass
 
     # --- navigation ---
     def open(self):
         with allure.step(f"Открыть страницу: {self.URL}"):
             self.open_url(self.URL)
-            # если элемент может не появиться сразу — игнорируем таймаут
             try:
                 self.wait_visible(AccountPageLocators.ACCOUNT_BUTTON)
             except TimeoutException:

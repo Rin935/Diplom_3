@@ -122,22 +122,28 @@ class BasePage:
 
     # --- Backwards-compatible adapters (старые имена) ---
     def click_to_element(self, locator, timeout=None):
-        return self.click(locator, timeout)
+        with allure.step(f"Клик по элементу: {locator}"):
+            return self.click(locator, timeout)
 
     def get_text_from_element(self, locator, timeout=None):
-        return self.get_text(locator, timeout)
+        with allure.step(f"Получить текст из элемента: {locator}"):
+            return self.get_text(locator, timeout)
 
     def find_element_with_wait(self, locator, timeout=None):
-        return self.find(locator, timeout)
+        with allure.step(f"Найти элемент с ожиданием: {locator}"):
+            return self.find(locator, timeout)
 
     def click_when_clickable(self, locator, timeout=None):
-        return self.click(locator, timeout)
+        with allure.step(f"Кликнуть, когда элемент кликабелен: {locator}"):
+            return self.click(locator, timeout)
 
     def navigate_to(self, url_or_path):
-        return self.open_url(url_or_path)
+        with allure.step(f"Навигация к: {url_or_path}"):
+            return self.open_url(url_or_path)
 
     def wait_for_element_visible(self, locator, timeout=None):
-        return self.wait_visible(locator, timeout)
+        with allure.step(f"Ожидание видимости элемента: {locator}"):
+            return self.wait_visible(locator, timeout)
 
     def find_and_wait_until_text_changes(self, locator, initial_text="", timeout=None):
         t = timeout or self.default_timeout
